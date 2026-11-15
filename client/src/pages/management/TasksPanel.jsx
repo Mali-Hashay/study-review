@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api } from '../../api/api.js'
 import { ConfirmDialog } from '../../components/ConfirmDialog.jsx'
+import { Spinner } from '../../components/Spinner.jsx'
 import forms from '../../components/forms.module.css'
 import { PencilIcon, TrashIcon } from '../../components/icons.jsx'
 import { TASK_DIFFICULTIES, TASK_TYPES } from '../../utils/taskLabels.js'
@@ -49,7 +50,7 @@ export function TasksPanel({ topic, onChange }) {
         </p>
       )}
       {loadError && <p className={forms.error}>{loadError}</p>}
-      {!tasks && !loadError && <p className={styles.muted}>טוען...</p>}
+      {!tasks && !loadError && <Spinner size="small" />}
       {tasks?.length === 0 && <p className={styles.muted}>אין עדיין משימות לנושא זה</p>}
 
       {tasks?.length > 0 && (

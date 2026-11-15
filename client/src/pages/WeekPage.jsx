@@ -4,6 +4,7 @@ import { CategoryCard } from '../components/CategoryCard.jsx'
 import { Modal } from '../components/Modal.jsx'
 import { QuoteCards } from '../components/QuoteCards.jsx'
 import { ReviewDialog } from '../components/ReviewDialog.jsx'
+import { Spinner } from '../components/Spinner.jsx'
 import forms from '../components/forms.module.css'
 import { DAY_NAMES, getTodayDayOfWeek } from '../utils/days.js'
 import styles from './WeekPage.module.css'
@@ -75,7 +76,7 @@ export function WeekPage() {
           {loadError}
         </p>
       )}
-      {!categories && !loadError && <p>טוען...</p>}
+      {!categories && !loadError && <Spinner />}
 
       {categories && (
         <div className={styles.road}>

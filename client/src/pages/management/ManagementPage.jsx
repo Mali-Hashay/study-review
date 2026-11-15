@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api } from '../../api/api.js'
 import { ConfirmDialog } from '../../components/ConfirmDialog.jsx'
+import { Spinner } from '../../components/Spinner.jsx'
 import forms from '../../components/forms.module.css'
 import { DAY_NAMES } from '../../utils/days.js'
 import { ArchiveSection } from './ArchiveSection.jsx'
@@ -79,7 +80,7 @@ export function ManagementPage() {
         </p>
       )}
       {loadError && <p className={forms.error}>{loadError}</p>}
-      {!categories && !loadError && <p>טוען...</p>}
+      {!categories && !loadError && <Spinner />}
 
       {categories && (
         <div className={styles.days}>

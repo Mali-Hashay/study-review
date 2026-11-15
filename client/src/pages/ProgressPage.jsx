@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api/api.js'
 import forms from '../components/forms.module.css'
+import { Spinner } from '../components/Spinner.jsx'
 import { DAY_NAMES } from '../utils/days.js'
 import styles from './ProgressPage.module.css'
 
@@ -111,8 +112,8 @@ function daysSince(date) {
 }
 
 function StaleTopics({ topics }) {
-  if (!topics) return <p className={styles.muted}>טוען...</p>
-  if (topics.length === 0) return <p className={styles.muted}>כל הכבוד! אין נושאים שהוזנחו 🎉</p>
+  if (!topics) return <Spinner size="small" />
+  if (topics.length === 0) return <p className={styles.muted}>כל הכבוד! אין נושאים שהוזנחו </p>
 
   return (
     <div className={styles.groups}>
@@ -138,7 +139,7 @@ function StaleTopics({ topics }) {
 }
 
 function TopicConfidence({ topics }) {
-  if (!topics) return <p className={styles.muted}>טוען...</p>
+  if (!topics) return <Spinner size="small" />
   if (topics.length === 0) {
     return <p className={styles.muted}>עוד אין סימונים. אחרי שתסמני כמה נושאים, הם יופיעו כאן.</p>
   }

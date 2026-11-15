@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api } from '../../api/api.js'
 import { ConfirmDialog } from '../../components/ConfirmDialog.jsx'
+import { Spinner } from '../../components/Spinner.jsx'
 import forms from '../../components/forms.module.css'
 import { TasksPanel } from './TasksPanel.jsx'
 import { TopicFormDialog } from './TopicFormDialog.jsx'
@@ -61,7 +62,7 @@ export function TopicsPanel({ category, onChange }) {
         </p>
       )}
       {loadError && <p className={forms.error}>{loadError}</p>}
-      {!topics && !loadError && <p className={styles.muted}>טוען...</p>}
+      {!topics && !loadError && <Spinner size="small" />}
       {topics?.length === 0 && <p className={styles.muted}>אין עדיין נושאים בקטגוריה זו</p>}
 
       {topics?.length > 0 && (
