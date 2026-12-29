@@ -5,6 +5,7 @@ import { Modal } from '../components/Modal.jsx'
 import { QuoteCards } from '../components/QuoteCards.jsx'
 import { ReviewDialog } from '../components/ReviewDialog.jsx'
 import { Spinner } from '../components/Spinner.jsx'
+import { TopicHistoryDialog } from '../components/TopicHistoryDialog.jsx'
 import forms from '../components/forms.module.css'
 import { DAY_NAMES, getTodayDayOfWeek } from '../utils/days.js'
 import styles from './WeekPage.module.css'
@@ -16,6 +17,7 @@ export function WeekPage() {
   const [loadError, setLoadError] = useState(null)
   const [reviewTopic, setReviewTopic] = useState(null)
   const [unreviewTopic, setUnreviewTopic] = useState(null)
+  const [historyTopic, setHistoryTopic] = useState(null)
 
   const today = getTodayDayOfWeek()
   const isWeekend = today > 5
@@ -96,7 +98,12 @@ export function WeekPage() {
                       <p className={styles.empty}>אין קטגוריות</p>
                     ) : (
                       dayCategories.map((category) => (
-                        <CategoryCard key={category.id} category={category} onToggle={handleToggle} />
+                        <CategoryCard
+                          key={category.id}
+                          category={category}
+                          onToggle={handleToggle}
+                          onShowHistory={setHistoryTopic}
+                        />
                       ))
                     )}
                   </div>
@@ -115,6 +122,8 @@ export function WeekPage() {
           setReviewTopic(null)
         }}
       />
+
+      <TopicHistoryDialog topic={historyTopic} onClose={() => setHistoryTopic(null)} />
 
       {/* After un-marking, the "last reviewed" date goes back to an older review that only
           the server knows, so we reload the week instead of updating locally */}

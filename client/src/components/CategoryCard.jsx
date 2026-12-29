@@ -5,7 +5,7 @@ function describeTaskCount(count) {
   return count === 1 ? 'משימה אחת' : `${count} משימות`
 }
 
-export function CategoryCard({ category, onToggle }) {
+export function CategoryCard({ category, onToggle, onShowHistory }) {
   return (
     <section className={styles.card}>
       <h3 className={styles.title}>{category.name}</h3>
@@ -28,9 +28,14 @@ export function CategoryCard({ category, onToggle }) {
                 {topic.reviewedThisWeek ? '✓' : ''}
               </button>
               <div className={styles.text}>
-                <span className={topic.reviewedThisWeek ? styles.doneName : undefined}>
+                <button
+                  type="button"
+                  className={`${styles.name} ${topic.reviewedThisWeek ? styles.doneName : ''}`}
+                  onClick={() => onShowHistory(topic)}
+                  title="היסטוריה והערות"
+                >
                   {topic.name}
-                </span>
+                </button>
                 {(!topic.reviewedThisWeek || topic.taskCount > 0) && (
                   <span className={styles.lastReviewed}>
                     {[

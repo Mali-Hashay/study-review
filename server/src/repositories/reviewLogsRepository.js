@@ -31,6 +31,19 @@ export async function findStaleTopics(userId, days) {
   return rows;
 }
 
+// This user's reviews of one topic, newest first, with the task title if a task was chosen
+export async function findTopicReviewLogs(userId, topicId) {
+  const { rows } = await query(
+    `SELECT r.id, r.reviewed_at, r.confidence, r.notes, tk.title AS task_title
+     FROM review_logs r
+     LEFT JOIN tasks tk ON tk.id = r.task_id
+     WHERE r.user_id = $1 AND r.topic_id = $2
+     ORDER BY r.reviewed_at DESC`,
+    [userId, topicId],
+  );
+  return rows;
+}
+
 export async function deleteThisWeekReviewLogs(userId, topicId) {
   const { rows } = await query(
     'DELETE FROM review_logs WHERE user_id = $1 AND topic_id = $2 AND reviewed_at>=current_week_start() RETURNING id',
